@@ -926,6 +926,6 @@ p {
 }
 
 /* A thumbnail stays a real preview; its ink proportions scale with its own photo. */
-.bd-flatlay--thumb .bd-imprint-ring::before {
+.bd-flatlay-thumb .bd-imprint-ring::before {
   border-width: 1px;
 }

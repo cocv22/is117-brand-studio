@@ -68,7 +68,7 @@
     back: "assets/ink-resolve-back-flatlay.webp",
   };
   const flatlay = (imageId, decorative = false, view = "front", thumb = false) =>
-    '<div class="bd-flatlay' + (thumb ? ' bd-flatlay--thumb' : '') +
+    '<div class="bd-flatlay' + (thumb ? ' bd-flatlay-thumb' : '') +
     '" data-view="' + view + '">' +
     '<img ' + (imageId ? 'id="' + imageId + '" ' : '') +
     'src="' + shirtImages[view] + '" width="560" height="373" ' +
