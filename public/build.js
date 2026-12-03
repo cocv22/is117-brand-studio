@@ -71,7 +71,7 @@
       ? 'alt="" aria-hidden="true"'
       : 'alt="White FIGHT shirt with a digitally simulated black-circle kanji print on a dark stone flat-lay"') +
     ' />' +
-    '<div class="bd-imprint" aria-hidden="true">' +
+    '<div class="bd-imprint" data-design="fight" data-ink="white" data-finish="matte" aria-hidden="true">' +
     '<span class="bd-imprint-word">FIGHT</span>' +
     '<span class="bd-imprint-ring"><span class="bd-imprint-kanji" lang="ja">闘</span></span>' +
     '</div></div>';
@@ -106,7 +106,7 @@
     '</section><section id="product" class="bd-product bd-wrap" aria-labelledby="product-title">',
     '<div class="bd-image-panel"><p class="bd-kicker">Instant product visualization / Digital mockup</p>',
     flatlay("product-image"),
-    '<p class="bd-hint">Photo-based flat-lay with a digitally composited print. Concept art only; no physical shirt or product manufacturing is represented.</p></div>',
+    '<p class="bd-hint">Photorealistic generated shirt with fabric-blended digital ink. Product concept only; no manufactured item or real photography is represented.</p></div>',
     '<div class="bd-product-info"><p class="bd-kicker">Wear your resolve / One white T-shirt</p>',
     '<h2 id="product-title">Choose what drives you.</h2>',
     '<p class="bd-price">$28.00 <small>USD · fictional demo price</small></p>',
@@ -165,7 +165,7 @@
   let chosen = "fight";
   const printColors = {
     white: "#f4f0e8",
-    crimson: "#b53a4c",
+    crimson: "#db6574",
     gold: "#d8b66a",
     skyblue: "#9bd5ff",
   };
@@ -183,6 +183,9 @@
     document.querySelectorAll(".bd-imprint").forEach((print) => {
       print.querySelector(".bd-imprint-word").textContent = label;
       print.querySelector(".bd-imprint-kanji").textContent = kanji;
+      print.dataset.design = chosen;
+      print.dataset.ink = ink.value;
+      print.dataset.finish = finish.value;
       print.style.setProperty("--print-color", printColors[ink.value] || printColors.white);
       print.classList.toggle("bd-imprint-shine", ink.value !== "white" && finish.value === "shine");
     });

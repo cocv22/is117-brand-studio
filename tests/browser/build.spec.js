@@ -15,6 +15,9 @@ for (const version of ["a", "b"]) {
       560,
     );
     await expect(page.locator(".bd-imprint-kanji")).toHaveText(["闘", "闘"]);
+    await expect(page.locator(".bd-imprint").first()).toHaveCSS("mix-blend-mode", "multiply");
+    await expect(page.locator(".bd-imprint-word")).toHaveText(["FIGHT", "FIGHT"]);
+    await expect(page.locator(".bd-imprint-ring")).toHaveCount(2);
     await expect(page.getByRole("button", { name: "Preview Design" })).toHaveCount(0);
 
     await page.getByRole("button", { name: "Select DREAM and go to product" }).click();
@@ -22,10 +25,13 @@ for (const version of ["a", "b"]) {
       "To the dreams you have dreamed.",
     );
     await expect(page.locator(".bd-imprint-kanji")).toHaveText(["夢", "夢"]);
+    await expect(page.locator(".bd-imprint").first()).toHaveAttribute("data-design", "dream");
     await expect(page.locator("#product-image")).toHaveAttribute("alt", /DREAM.*夢/);
     await page.locator("#ink").selectOption("gold");
+    await expect(page.locator(".bd-imprint").first()).toHaveAttribute("data-ink", "gold");
     await expect(page.locator(".bd-imprint").first()).toHaveCSS("--print-color", "#d8b66a");
     await page.locator("#finish").selectOption("shine");
+    await expect(page.locator(".bd-imprint").first()).toHaveAttribute("data-finish", "shine");
     await expect(page.locator(".bd-imprint").first()).toHaveClass(/bd-imprint-shine/);
     await page.locator("#ink").selectOption("white");
     await expect(page.locator("#finish")).toHaveValue("matte");

@@ -743,73 +743,109 @@ p {
   background: #1c1a1a;
 }
 
+/* Editorial print: the whole ink layer blends with the cotton's real light/dark folds.
+   Position is proportional to the photographed shirt, not the browser viewport. */
 .bd-imprint {
   --print-color: #f4f0e8;
 
   position: absolute;
   z-index: 1;
-  top: 37%;
+  top: 21.7%;
   left: 50%;
-  width: 20%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2%;
-  color: #161617;
-  transform: translateX(-50%) rotate(-1deg);
+  gap: 0.45cqw;
+  width: 16.8%;
+  opacity: 0.93;
+  mix-blend-mode: multiply;
+  transform: translateX(-50%) rotate(-0.8deg) skewX(-0.4deg);
+  filter: blur(0.12px);
   pointer-events: none;
   user-select: none;
 }
 
+.bd-flatlay {
+  container-type: inline-size;
+}
+
 .bd-imprint-word {
-  width: 140%;
-  margin-bottom: 0.2rem;
-  font-size: clamp(0.55rem, 1.35vw, 0.96rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.09em;
+  display: block;
+  width: 145%;
+  margin-left: 0.3em;
+  color: #292427;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.38rem, 1.55cqw, 0.82rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.34em;
   text-align: center;
 }
 
 .bd-imprint-ring {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
   aspect-ratio: 1;
+  border-radius: 49% 51% 50% 48%;
+  background: #292529;
+  box-shadow: 0 0 0 1px rgb(35 31 33 / 58%);
+  transform: rotate(1.2deg);
+}
+
+/* Uneven outer brush marks prevent the emblem from reading as a flat UI circle. */
+.bd-imprint-ring::before {
+  position: absolute;
+  inset: -3%;
+  border: 2px solid rgb(39 34 36 / 73%);
   border-radius: 50%;
-  background: rgb(10 10 11 / 91%);
-  box-shadow: inset 1px 2px 3px rgb(255 255 255 / 9%);
+  clip-path: polygon(
+    13% 0,
+    85% 2%,
+    99% 17%,
+    98% 58%,
+    89% 73%,
+    100% 92%,
+    82% 100%,
+    16% 97%,
+    4% 86%,
+    7% 65%,
+    1% 47%,
+    7% 15%
+  );
+  content: "";
+}
+
+/* Very subtle missing-ink flecks: visible on the shirt, not a UI gradient panel. */
+.bd-imprint-ring::after {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    129deg,
+    transparent 0 5px,
+    rgb(242 239 234 / 13%) 5.5px 6.5px,
+    transparent 7px 14px
+  );
+  opacity: 0.27;
+  mix-blend-mode: screen;
+  content: "";
+  pointer-events: none;
 }
 
 .bd-imprint-kanji {
+  position: relative;
+  z-index: 1;
   color: var(--print-color);
   font-family: "Yu Mincho", "Noto Serif CJK JP", "Hiragino Mincho ProN", serif;
-  font-size: clamp(1.4rem, 4.5vw, 3.1rem);
-  font-weight: 800;
+  font-size: 9.7cqw;
+  font-weight: 700;
   line-height: 1;
+  transform: scale(0.92, 1.02);
 }
 
 .bd-imprint-shine .bd-imprint-kanji {
-  text-shadow: 0 0 0.08em rgb(255 255 255 / 70%);
-  filter: brightness(1.15);
-}
-
-@media (width <= 850px) {
-  .bd-imprint-word {
-    font-size: clamp(0.6rem, 2.5vw, 1rem);
-  }
-
-  .bd-imprint-kanji {
-    font-size: clamp(1.45rem, 7vw, 3.1rem);
-  }
-}
-
-@media (width <= 540px) {
-  .bd-imprint-word {
-    font-size: clamp(0.55rem, 2.2vw, 0.8rem);
-  }
-
-  .bd-imprint-kanji {
-    font-size: clamp(1.3rem, 7vw, 2.3rem);
-  }
+  text-shadow: 0 0 0.04em rgb(255 255 255 / 45%);
+  filter: brightness(1.12);
 }
