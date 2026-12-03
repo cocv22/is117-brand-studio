@@ -60,12 +60,12 @@
     '<p class="bd-support">Fight. Dream. Fly. Wear what drives you forward.</p>',
     '<a class="bd-cta" href="#product">WEAR YOUR RESOLVE</a></div>',
   ].join("");
-  // One original AI-generated flat-lay photo supports all designs and finishes.
+  // Student-approved relaxed-boxy, midweight white tee: natural controlled folds.\n  // One original AI-generated flat-lay photo supports all designs and finishes.
   // The overlaid print changes immediately with each selection; no preview action.
   const flatlay = (imageId, decorative = false) =>
     '<div class="bd-flatlay">' +
     '<img id="' + imageId + '" src="assets/ink-resolve-flatlay.webp" ' +
-    'width="400" height="500" ' +
+    'width="560" height="373" ' +
     (decorative
       ? 'alt="" aria-hidden="true"'
       : 'alt="White FIGHT shirt with a digitally simulated black-circle kanji print on a dark stone flat-lay"') +

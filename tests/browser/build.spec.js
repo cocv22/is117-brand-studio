@@ -12,7 +12,7 @@ for (const version of ["a", "b"]) {
     );
     await expect(page.locator("#product-image")).toHaveJSProperty(
       "naturalWidth",
-      400,
+      560,
     );
     await expect(page.locator(".bd-imprint-kanji")).toHaveText(["闘", "闘"]);
     await expect(page.getByRole("button", { name: "Preview Design" })).toHaveCount(0);
@@ -109,5 +109,6 @@ test("Photo-based product asset is served correctly", async ({ page, request }) 
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("image/webp");
   await page.goto("/build-b.html");
-  await expect(page.locator("#product-image")).toHaveJSProperty("naturalWidth", 400);
+  await expect(page.locator("#product-image")).toHaveJSProperty("naturalWidth", 560);
+  await expect(page.locator("#product-image")).toHaveJSProperty("naturalHeight", 373);
 });
