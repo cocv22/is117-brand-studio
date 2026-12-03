@@ -1,6 +1,7 @@
 /* BUILD-001 (#11): isolated shared styling for both A/B storefronts. */
 :root {
   color-scheme: dark;
+
   --bg: #141415;
   --panel: #222224;
   --ivory: #f4f0e8;
@@ -8,6 +9,7 @@
   --gold: #b49a6b;
   --ash: #aaa9ae;
   --line: #48464a;
+
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-synthesis: none;
 }
@@ -151,14 +153,14 @@ p {
   padding-block: 4rem;
 }
 
-.bd-hero--story {
+.bd-hero-story {
   min-height: min(870px, 87svh);
   background:
     radial-gradient(circle at 75% 42%, rgb(181 58 76 / 13%), transparent 40%),
     linear-gradient(100deg, #141415, #201a1c 75%, #151516);
 }
 
-.bd-hero--story .bd-hero-copy {
+.bd-hero-story .bd-hero-copy {
   max-width: 760px;
 }
 
@@ -454,18 +456,18 @@ p {
   background: #302d30;
 }
 
-.bd-button--light {
+.bd-button-light {
   border-color: var(--ivory);
   color: var(--bg);
   background: var(--ivory);
 }
 
-.bd-button--light:hover {
+.bd-button-light:hover {
   color: var(--bg);
   background: #ddd6ca;
 }
 
-.bd-button--wide {
+.bd-button-wide {
   width: 100%;
   min-height: 54px;
   text-align: center;
