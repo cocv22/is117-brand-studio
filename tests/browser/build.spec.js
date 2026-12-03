@@ -90,6 +90,7 @@ test("Build A and B fit a narrow mobile viewport", async ({ page }) => {
   }
 });
 
+// prettier-ignore
 test("Build A: design buttons and all three pillars repaint the print immediately", async ({
   page,
 }) => {
@@ -102,6 +103,7 @@ test("Build A: design buttons and all three pillars repaint the print immediatel
   await expect(page.locator(".bd-imprint-kanji")).toHaveText(["飛", "飛"]);
 });
 
+// prettier-ignore
 test("Photo-based product asset is served correctly", async ({ page, request }) => {
   const response = await request.get("/assets/ink-resolve-flatlay.webp");
   expect(response.ok()).toBe(true);
