@@ -136,7 +136,7 @@ test("Build A: design buttons and all three pillars repaint the print immediatel
   await page.goto("/build-a.html");
   for (const [design, kanji] of [["FLY", "飛"], ["FIGHT", "闘"], ["DREAM", "夢"]]) {
     await page.getByRole("button", { name: "Select " + design + " and go to product" }).click();
-    await expect(page.locator(".bd-imprint-kanji")).toHaveText([kanji, kanji]);
+    await expect(page.locator(".bd-imprint-kanji")).toHaveText([kanji, kanji, kanji, kanji]);
   }
   await page.getByRole("button", { name: "FLY / 飛", exact: true }).click();
   await expect(page.locator(".bd-imprint-kanji")).toHaveText(["飛", "飛", "飛", "飛"]);
