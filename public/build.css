@@ -692,3 +692,240 @@ p {
 .bd-record-grid {
   margin-top: 2rem;
 }
+
+/* BUILD-001 #11: authentic flat-lay textile photograph + responsive digital print. */
+.bd-hero-art.bd-hero-photo {
+  min-height: 0;
+  padding: 0;
+  background: #1d1b1b;
+}
+
+.bd-hero-art.bd-hero-photo::before,
+.bd-hero-art.bd-hero-photo::after {
+  content: none;
+}
+
+.bd-flatlay {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  container-type: inline-size;
+  overflow: hidden;
+  margin-inline: auto;
+  background: #1c1a1a;
+}
+
+.bd-flatlay > img,
+.bd-hero-art .bd-flatlay > img,
+.bd-image-panel .bd-flatlay > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  object-fit: cover;
+  transform: none;
+  filter: none;
+}
+
+.bd-hero-art .bd-art-tag {
+  z-index: 3;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.3rem 0.55rem;
+  background: rgb(17 17 18 / 75%);
+  color: var(--ivory);
+}
+
+.bd-product .bd-image-panel {
+  background: #1c1a1a;
+}
+
+/* Editorial print: the whole ink layer blends with the cotton's real light/dark folds.
+   Position is proportional to the photographed shirt, not the browser viewport. */
+.bd-imprint {
+  --print-color: #f4f0e8;
+
+  position: absolute;
+  z-index: 1;
+  top: 21.7%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45cqw;
+  width: 16.8%;
+  opacity: 0.93;
+  mix-blend-mode: multiply;
+  transform: translateX(-50%) rotate(-0.8deg) skewX(-0.4deg);
+  filter: blur(0.12px);
+  pointer-events: none;
+  user-select: none;
+}
+
+
+.bd-imprint-word {
+  display: block;
+  width: 145%;
+  margin-left: 0.3em;
+  color: #292427;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.38rem, 1.55cqw, 0.82rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.34em;
+  text-align: center;
+}
+
+.bd-imprint-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 49% 51% 50% 48%;
+  background: #292529;
+  box-shadow: 0 0 0 1px rgb(35 31 33 / 58%);
+  transform: rotate(1.2deg);
+}
+
+/* Uneven outer brush marks prevent the emblem from reading as a flat UI circle. */
+.bd-imprint-ring::before {
+  position: absolute;
+  inset: -3%;
+  border: 2px solid rgb(39 34 36 / 73%);
+  border-radius: 50%;
+  clip-path: polygon(
+    13% 0,
+    85% 2%,
+    99% 17%,
+    98% 58%,
+    89% 73%,
+    100% 92%,
+    82% 100%,
+    16% 97%,
+    4% 86%,
+    7% 65%,
+    1% 47%,
+    7% 15%
+  );
+  content: "";
+}
+
+/* Very subtle missing-ink flecks: visible on the shirt, not a UI gradient panel. */
+.bd-imprint-ring::after {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    129deg,
+    transparent 0 5px,
+    rgb(242 239 234 / 13%) 5.5px 6.5px,
+    transparent 7px 14px
+  );
+  opacity: 0.27;
+  mix-blend-mode: screen;
+  content: "";
+  pointer-events: none;
+}
+
+.bd-imprint-kanji {
+  position: relative;
+  z-index: 1;
+  color: var(--print-color);
+  font-family: "Yu Mincho", "Noto Serif CJK JP", "Hiragino Mincho ProN", serif;
+  font-size: 9.7cqw;
+  font-weight: 700;
+  line-height: 1;
+  transform: scale(0.92, 1.02);
+}
+
+.bd-imprint-shine .bd-imprint-kanji {
+  text-shadow: 0 0 0.04em rgb(255 255 255 / 45%);
+  filter: brightness(1.12);
+}
+
+/* Gallery thumbnails are actual front/back shirt photographs with matching live ink layers. */
+.bd-view-switcher {
+  display: flex;
+  align-items: start;
+  gap: 0.8rem;
+  margin-block: 1rem 0.45rem;
+}
+
+.bd-view-thumb {
+  width: min(32%, 134px);
+  min-width: 98px;
+  padding: 0.3rem;
+  border: 1px solid #656168;
+  border-radius: 3px;
+  background: #1f1d1e;
+  color: var(--ivory);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.bd-view-thumb[aria-pressed="true"] {
+  border-color: var(--ivory);
+  box-shadow: 0 0 0 2px rgb(244 240 232 / 35%);
+}
+
+.bd-view-thumb:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.bd-view-thumb .bd-flatlay {
+  width: 100%;
+  margin-bottom: 0.3rem;
+}
+
+/* FRONT: restrained insignia over the wearer's left/heart side (viewer's right). */
+.bd-flatlay[data-view="front"] .bd-imprint {
+  top: 27%;
+  left: 60%;
+  width: 8%;
+  opacity: 0.89;
+  gap: 0;
+}
+
+.bd-flatlay[data-view="front"] .bd-imprint-word {
+  display: none;
+}
+
+.bd-flatlay[data-view="front"] .bd-imprint-kanji {
+  font-size: 4.7cqw;
+}
+
+/* BACK: the same emblem below a substantial, centered collection wordmark. */
+.bd-flatlay[data-view="back"] .bd-imprint {
+  top: 25%;
+  left: 50%;
+  width: 25%;
+  opacity: 0.94;
+  gap: 0.7cqw;
+}
+
+.bd-flatlay[data-view="back"] .bd-imprint-word {
+  display: block;
+  width: 175%;
+  margin-inline: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 4.7cqw;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.035em;
+  text-align: center;
+}
+
+.bd-flatlay[data-view="back"] .bd-imprint-kanji {
+  font-size: 13.7cqw;
+}
+
+/* A thumbnail stays a real preview; its ink proportions scale with its own photo. */
+.bd-flatlay-thumb .bd-imprint-ring::before {
+  border-width: 1px;
+}
