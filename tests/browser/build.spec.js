@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 
+// prettier-ignore
 for (const version of ["a", "b"]) {
   test("Build " + version + ": interactive pillars, delayed preview, and invalid size", async ({
     page,
@@ -57,6 +58,7 @@ for (const version of ["a", "b"]) {
   });
 }
 
+// prettier-ignore
 test("Two versions share the same browser-saved order history", async ({ page }) => {
   await page.goto("/build-a.html");
   await page.locator("#shirt-size").selectOption("L");
@@ -69,6 +71,7 @@ test("Two versions share the same browser-saved order history", async ({ page })
   await expect(page.locator("#history-list")).toContainText("$28.00");
 });
 
+// prettier-ignore
 test("Build A and B fit a narrow mobile viewport", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   for (const version of ["a", "b"]) {

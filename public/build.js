@@ -2,6 +2,7 @@
 
 // BUILD-001 #11. Both variants share one fake-cart and localStorage history.
 // No payments, customer information, accounts or real orders.
+// prettier-ignore
 (() => {
   const root = document.querySelector("#build-root");
   if (!root) return;
