@@ -710,6 +710,7 @@ p {
   isolation: isolate;
   width: 100%;
   aspect-ratio: 3 / 2;
+  container-type: inline-size;
   overflow: hidden;
   margin-inline: auto;
   background: #1c1a1a;
@@ -765,9 +766,6 @@ p {
   user-select: none;
 }
 
-.bd-flatlay {
-  container-type: inline-size;
-}
 
 .bd-imprint-word {
   display: block;
