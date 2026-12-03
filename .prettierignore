@@ -2,3 +2,6 @@ node_modules
 playwright-report
 test-results
 package-lock.json
+
+# BUILD-001 theme stylesheet is intentionally hand-arranged during review.
+public/build.css
