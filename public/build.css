@@ -694,14 +694,14 @@ p {
 }
 
 /* BUILD-001 #11: authentic flat-lay textile photograph + responsive digital print. */
-.bd-hero-art {
+.bd-hero-art.bd-hero-photo {
   min-height: 0;
   padding: 0;
   background: #1d1b1b;
 }
 
-.bd-hero-art::before,
-.bd-hero-art::after {
+.bd-hero-art.bd-hero-photo::before,
+.bd-hero-art.bd-hero-photo::after {
   content: none;
 }
 
@@ -730,7 +730,7 @@ p {
   filter: none;
 }
 
-.bd-art-tag {
+.bd-hero-art .bd-art-tag {
   z-index: 3;
   bottom: 1rem;
   left: 1rem;
@@ -739,7 +739,7 @@ p {
   color: var(--ivory);
 }
 
-.bd-image-panel {
+.bd-product .bd-image-panel {
   background: #1c1a1a;
 }
 

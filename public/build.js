@@ -75,7 +75,7 @@
     '<span class="bd-imprint-ring"><span class="bd-imprint-kanji" lang="ja">闘</span></span>' +
     '</div></div>';
   const heroArt =
-    '<div class="bd-hero-art">' + flatlay("hero-shirt", true) +
+    '<div class="bd-hero-art bd-hero-photo">' + flatlay("hero-shirt", true) +
     '<span class="bd-art-tag">01 / FIGHT — photo-based concept mockup</span></div>';
   const pillars = Object.entries(names)
     .map(([key, item], i) =>
