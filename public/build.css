@@ -307,7 +307,6 @@ p {
   transform: translateY(-3px);
 }
 
-.bd-pillar-number,
 .bd-pillar-description {
   color: var(--ash);
   font-size: 0.77rem;
