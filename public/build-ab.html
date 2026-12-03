@@ -70,9 +70,16 @@
           No names, addresses, or real payment details are collected.
         </p>
         <p class="bd-support">
-          Automated test results and manual same-browser reference/total are
-          to be recorded from actual runs; an untested claim is not a pass.
-          Source and setup: <a href="https://github.com/cocv22/is117-brand-studio">repository</a>,
+          <strong>Automated check results:</strong> The draft PR passed its
+          <a href="https://github.com/cocv22/is117-brand-studio/actions/runs/47014748750">GitHub Actions verification</a>
+          on December 2, 2026: repository format check, HTML/CSS/JavaScript lint,
+          server tests, and <strong>22 Chromium browser tests</strong>.
+          The browser suite includes both Build purchase flows, invalid size and
+          quantity, a $56 demo order, order history after reload, shared
+          history between A and B, and a 375px viewport check. The Build CSS
+          is hand-arranged and excluded from Prettier, but still checked by
+          Stylelint. A human browser reload on the published Pages URL and
+          classmate feedback remain pending. Source and setup: <a href="https://github.com/cocv22/is117-brand-studio">repository</a>,
           <a href="https://github.com/cocv22/is117-brand-studio/blob/main/README.md">README</a>.
         </p>
       </section>
