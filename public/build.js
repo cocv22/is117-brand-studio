@@ -60,7 +60,8 @@
     '<p class="bd-support">Fight. Dream. Fly. Wear what drives you forward.</p>',
     '<a class="bd-cta" href="#product">WEAR YOUR RESOLVE</a></div>',
   ].join("");
-  // Student-approved relaxed-boxy, midweight white tee: natural controlled folds.\n  // One original AI-generated flat-lay photo supports all designs and finishes.
+  // Student-approved relaxed-boxy, midweight white tee: natural controlled folds.
+  // One original AI-generated flat-lay photo supports all designs and finishes.
   // The overlaid print changes immediately with each selection; no preview action.
   const flatlay = (imageId, decorative = false) =>
     '<div class="bd-flatlay">' +
