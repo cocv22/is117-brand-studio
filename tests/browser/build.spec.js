@@ -152,9 +152,8 @@ test("Photo-based product asset is served correctly", async ({ page, request }) 
   await expect(page.locator("#product-image")).toHaveJSProperty("naturalHeight", 373);
 });
 
-// prettier-ignore
-
 // Decorative section numbering stays absent in both versions; live quantities and prices remain.
+// prettier-ignore
 test("Both builds show clean unnumbered section labels and pillar cards", async ({page}) => {
   for (const version of ["a", "b"]) {
     await page.goto("/build-" + version + ".html");
@@ -169,7 +168,7 @@ test("Both builds show clean unnumbered section labels and pillar cards", async 
     await expect(page.locator("label[for=quantity]")).toHaveText("Quantity");
     const labels = await page.locator(".bd-kicker, .bd-art-tag, legend, .bd-field label").allTextContents();
     for (const label of labels) {
-      expect(label.trim()).not.toMatch(/^\\d{1,3}\\s*\\//);
+      expect(label.trim()).not.toMatch(new RegExp("^[0-9]{1,3}[ ]*/"));
       expect(label).not.toContain("Collection 001");
     }
   }
