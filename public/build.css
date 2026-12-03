@@ -686,3 +686,7 @@ p {
     transition: none !important;
   }
 }
+
+.bd-record-grid {
+  margin-top: 2rem;
+}
