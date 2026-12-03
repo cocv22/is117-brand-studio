@@ -178,3 +178,10 @@ No fake scarcity, testimonials, authority, or unverified product claims.
 - **Three interactive pillars:** FIGHT → DREAM → FLY. The selected meaning changes immediately; the product image changes only when clicking **Preview Design** and shows a pending-update state in between.
 - **Demo checkout:** 28 USD/shirt; sizes S/M/L/XL; color and finish validation; quantity 1–99, cart plus/minus/remove; fake references and order totals saved to `localStorage`. Order history survives reload in the same browser and is available in both variants. This **does not implement SQLite**; the updated instructor Build guide permits browser storage for this checkpoint. Nothing takes payments or personal data.
 - **Verification:** New Playwright browser checks added for both versions; CI and any student/manual browser checks must be reported from actual runs. Follow-up peer review [BUILD-001 #11](https://github.com/cocv22/is117-brand-studio/issues/11) is **pending**, as is the evidence-based choice of which version to launch.
+
+### Student-directed visual and interaction revision (December 2026)
+
+- The previous Plan's **manual Preview Design** step is superseded for the Build: selecting FIGHT, DREAM or FLY—either through the three pillars or the product buttons—and changing kanji ink or finish repaints the product mockup immediately. The Preview Design button and stale-preview notices are removed. Preserve original Plan history as a record of the prior approved idea.
+- Replace the generic vector shirt preview in **Build A and B** with an original AI-generated overhead white-T-shirt flat-lay on dark charcoal stone, plus a browser-rendered kanji/word design that responds to the product controls. It is a **digital mockup**, not an actual printed product or evidence of manufacturing.
+- Continue to preserve the original `index.html` legacy storefront and the previously completed milestones; do not merge or publish this revision until the student approves the PR.
+- Link final results to the Build review issue [#11](https://github.com/cocv22/is117-brand-studio/issues/11) and report actual CI findings and manual checks separately.

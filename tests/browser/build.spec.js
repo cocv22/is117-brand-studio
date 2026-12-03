@@ -2,29 +2,36 @@ import { test, expect } from "@playwright/test";
 
 // prettier-ignore
 for (const version of ["a", "b"]) {
-  test("Build " + version + ": interactive pillars, delayed preview, and invalid size", async ({
+  test("Build " + version + ": instant photographic preview, color, and invalid size", async ({
     page,
   }) => {
     await page.goto("/build-" + version + ".html");
-    await expect(page.locator("#product-title")).toBeVisible();
-    await page
-      .getByRole("button", { name: "Select DREAM and go to product" })
-      .click();
+    await expect(page.locator("#product-image")).toHaveAttribute(
+      "src",
+      "assets/ink-resolve-flatlay.webp",
+    );
+    await expect(page.locator("#product-image")).toHaveJSProperty(
+      "naturalWidth",
+      400,
+    );
+    await expect(page.locator(".bd-imprint-kanji")).toHaveText(["闘", "闘"]);
+    await expect(page.getByRole("button", { name: "Preview Design" })).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Select DREAM and go to product" }).click();
     await expect(page.locator("#design-description")).toHaveText(
       "To the dreams you have dreamed.",
     );
-    await expect(page.locator("#product-image")).toHaveAttribute(
-      "src",
-      "assets/resilience-fight-shirt.svg",
-    );
-    await expect(page.locator("#preview-state")).toContainText(
-      "Preview needs updating",
-    );
-    await page.getByRole("button", { name: "Preview Design" }).click();
-    await expect(page.locator("#product-image")).toHaveAttribute(
-      "src",
-      "assets/resilience-dream-shirt.svg",
-    );
+    await expect(page.locator(".bd-imprint-kanji")).toHaveText(["夢", "夢"]);
+    await expect(page.locator("#product-image")).toHaveAttribute("alt", /DREAM.*夢/);
+    await page.locator("#ink").selectOption("gold");
+    await expect(page.locator(".bd-imprint").first()).toHaveCSS("--print-color", "#d8b66a");
+    await page.locator("#finish").selectOption("shine");
+    await expect(page.locator(".bd-imprint").first()).toHaveClass(/bd-imprint-shine/);
+    await page.locator("#ink").selectOption("white");
+    await expect(page.locator("#finish")).toHaveValue("matte");
+    await expect(page.locator("#finish option[value=shine]")).toBeDisabled();
+    await expect(page.locator(".bd-imprint").first()).not.toHaveClass(/bd-imprint-shine/);
+
     await page.getByRole("button", { name: "Add to bag" }).click();
     await expect(page.locator("#form-error")).toContainText("Choose a valid size");
     await expect(page.locator("#bag-count")).toHaveText("0");
@@ -81,4 +88,24 @@ test("Build A and B fit a narrow mobile viewport", async ({ page }) => {
     );
     expect(overflow).toBe(false);
   }
+});
+
+test("Build A: design buttons and all three pillars repaint the print immediately", async ({
+  page,
+}) => {
+  await page.goto("/build-a.html");
+  for (const [design, kanji] of [["FLY", "飛"], ["FIGHT", "闘"], ["DREAM", "夢"]]) {
+    await page.getByRole("button", { name: "Select " + design + " and go to product" }).click();
+    await expect(page.locator(".bd-imprint-kanji")).toHaveText([kanji, kanji]);
+  }
+  await page.getByRole("button", { name: "FLY / 飛", exact: true }).click();
+  await expect(page.locator(".bd-imprint-kanji")).toHaveText(["飛", "飛"]);
+});
+
+test("Photo-based product asset is served correctly", async ({ page, request }) => {
+  const response = await request.get("/assets/ink-resolve-flatlay.webp");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("image/webp");
+  await page.goto("/build-b.html");
+  await expect(page.locator("#product-image")).toHaveJSProperty("naturalWidth", 400);
 });

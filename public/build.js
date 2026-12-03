@@ -60,10 +60,23 @@
     '<p class="bd-support">Fight. Dream. Fly. Wear what drives you forward.</p>',
     '<a class="bd-cta" href="#product">WEAR YOUR RESOLVE</a></div>',
   ].join("");
-  const heroArt = [
-    '<div class="bd-hero-art"><img id="hero-shirt" src="assets/resilience-fight-shirt.svg" alt="" aria-hidden="true" />',
-    '<span class="bd-art-tag">01 / Fight — draft product visual</span></div>',
-  ].join("");
+  // One original AI-generated flat-lay photo supports all designs and finishes.
+  // The overlaid print changes immediately with each selection; no preview action.
+  const flatlay = (imageId, decorative = false) =>
+    '<div class="bd-flatlay">' +
+    '<img id="' + imageId + '" src="assets/ink-resolve-flatlay.webp" ' +
+    'width="400" height="500" ' +
+    (decorative
+      ? 'alt="" aria-hidden="true"'
+      : 'alt="White FIGHT shirt with a digitally simulated black-circle kanji print on a dark stone flat-lay"') +
+    ' />' +
+    '<div class="bd-imprint" aria-hidden="true">' +
+    '<span class="bd-imprint-word">FIGHT</span>' +
+    '<span class="bd-imprint-ring"><span class="bd-imprint-kanji" lang="ja">闘</span></span>' +
+    '</div></div>';
+  const heroArt =
+    '<div class="bd-hero-art">' + flatlay("hero-shirt", true) +
+    '<span class="bd-art-tag">01 / FIGHT — photo-based concept mockup</span></div>';
   const pillars = Object.entries(names)
     .map(([key, item], i) =>
       '<button type="button" class="bd-pillar" data-pillar="' + key + '" aria-label="Select ' +
@@ -90,10 +103,9 @@
     '<div class="bd-pillar-grid">' + pillars + '</div>',
     '<p class="bd-pillar-line">Your path is not defined by a single moment. It is defined by how you continue.</p>',
     '</section><section id="product" class="bd-product bd-wrap" aria-labelledby="product-title">',
-    '<div class="bd-image-panel"><p class="bd-kicker">Product preview / Draft artwork</p>',
-    '<img id="product-image" src="assets/resilience-fight-shirt.svg" width="360" height="430" alt="Illustrated white FIGHT T-shirt with 闘 inside a black circle" />',
-    '<p id="preview-state" class="bd-preview-note" data-stale="false" role="status">Preview matches your selection.</p>',
-    '<p class="bd-hint">Draft shirt artwork. Realistic artistic flat-lay photography is planned for the final visual upgrade.</p></div>',
+    '<div class="bd-image-panel"><p class="bd-kicker">Instant product visualization / Digital mockup</p>',
+    flatlay("product-image"),
+    '<p class="bd-hint">Photo-based flat-lay with a digitally composited print. Concept art only; no physical shirt or product manufacturing is represented.</p></div>',
     '<div class="bd-product-info"><p class="bd-kicker">Wear your resolve / One white T-shirt</p>',
     '<h2 id="product-title">Choose what drives you.</h2>',
     '<p class="bd-price">$28.00 <small>USD · fictional demo price</small></p>',
@@ -108,7 +120,6 @@
     '<option value="gold">Gold</option><option value="skyblue">Sky blue</option></select></div>',
     '<div class="bd-field"><label for="finish">03 / Finish</label><select id="finish">',
     '<option value="matte">Matte</option><option value="shine">Shine</option></select></div></div>',
-    '<button id="refresh-preview" type="button" class="bd-button">Preview Design</button>',
     '<div class="bd-grid-two"><div class="bd-field"><label for="shirt-size">04 / Size (required)</label>',
     '<select id="shirt-size"><option value="">Choose a size</option>',
     '<option value="S">S</option><option value="M">M</option>',
@@ -151,24 +162,35 @@
   const err = document.querySelector("#form-error");
   const orderErr = document.querySelector("#order-error");
   let chosen = "fight";
-  let previewKey = "fight:white:matte";
+  const printColors = {
+    white: "#f4f0e8",
+    crimson: "#b53a4c",
+    gold: "#d8b66a",
+    skyblue: "#9bd5ff",
+  };
 
   const setMessage = (node, text) => {
     node.hidden = !text;
     node.textContent = text;
   };
-  const key = () => chosen + ":" + ink.value + ":" + finish.value;
   const updateState = () => {
-    document.querySelector("#design-description").textContent = names[chosen][2];
+    const [label, kanji, meaning] = names[chosen];
+    document.querySelector("#design-description").textContent = meaning;
     document.querySelectorAll("[data-design]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.design === chosen));
     });
-    const stale = previewKey !== key();
-    const state = document.querySelector("#preview-state");
-    state.dataset.stale = String(stale);
-    state.textContent = stale
-      ? "Preview needs updating. Press Preview Design to see your changes."
-      : "Preview matches your selection.";
+    document.querySelectorAll(".bd-imprint").forEach((print) => {
+      print.querySelector(".bd-imprint-word").textContent = label;
+      print.querySelector(".bd-imprint-kanji").textContent = kanji;
+      print.style.setProperty("--print-color", printColors[ink.value] || printColors.white);
+      print.classList.toggle("bd-imprint-shine", ink.value !== "white" && finish.value === "shine");
+    });
+    document.querySelector("#product-image").alt =
+      "Photographic flat-lay concept of a white " + label + " T-shirt with a digitally " +
+      "composited " + kanji + " print in " + ink.value + " " + finish.value +
+      " ink inside a black circle";
+    document.querySelector(".bd-art-tag").textContent =
+      "01 / " + label + " — photo-based concept mockup";
   };
   const setDesign = (value, scroll = false) => {
     if (!names[value]) return;
@@ -183,18 +205,6 @@
     const shine = finish.querySelector('option[value="shine"]');
     shine.disabled = ink.value === "white";
     if (ink.value === "white") finish.value = "matte";
-    updateState();
-  };
-  const refresh = () => {
-    const suffix = ink.value === "white" ? "" : "-" + ink.value;
-    const matte = ink.value !== "white" && finish.value === "matte" ? "-matte" : "";
-    const src = "assets/resilience-" + chosen + "-shirt" + suffix + matte + ".svg";
-    const image = document.querySelector("#product-image");
-    image.src = src;
-    image.alt = "Illustrated white " + names[chosen][0] + " T-shirt with " +
-      names[chosen][1] + " in " + ink.value + " " + finish.value + " kanji ink";
-    document.querySelector("#hero-shirt").src = src;
-    previewKey = key();
     updateState();
   };
   const renderCart = () => {
@@ -277,7 +287,6 @@
   });
   ink.addEventListener("change", changeFinish);
   finish.addEventListener("change", updateState);
-  document.querySelector("#refresh-preview").addEventListener("click", refresh);
   document.querySelector("#build-form").addEventListener("submit", (event) => {
     event.preventDefault();
     setMessage(err, "");
