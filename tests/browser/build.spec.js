@@ -14,17 +14,20 @@ for (const version of ["a", "b"]) {
       "naturalWidth",
       560,
     );
-    await expect(page.locator(".bd-imprint-kanji")).toHaveText(["闘", "闘"]);
+    await expect(page.locator(".bd-imprint-kanji")).toHaveText(["闘", "闘", "闘", "闘"]);
+    await expect(page.locator("[data-view-choice]")).toHaveCount(2);
+    await expect(page.locator('[data-view-choice="front"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".bd-flatlay").first()).toHaveAttribute("data-view", "front");
     await expect(page.locator(".bd-imprint").first()).toHaveCSS("mix-blend-mode", "multiply");
-    await expect(page.locator(".bd-imprint-word")).toHaveText(["FIGHT", "FIGHT"]);
-    await expect(page.locator(".bd-imprint-ring")).toHaveCount(2);
+    await expect(page.locator(".bd-imprint-word")).toHaveText(["FIGHT", "FIGHT", "FIGHT", "FIGHT"]);
+    await expect(page.locator(".bd-imprint-ring")).toHaveCount(4);
     await expect(page.getByRole("button", { name: "Preview Design" })).toHaveCount(0);
 
     await page.getByRole("button", { name: "Select DREAM and go to product" }).click();
     await expect(page.locator("#design-description")).toHaveText(
       "To the dreams you have dreamed.",
     );
-    await expect(page.locator(".bd-imprint-kanji")).toHaveText(["夢", "夢"]);
+    await expect(page.locator(".bd-imprint-kanji")).toHaveText(["夢", "夢", "夢", "夢"]);
     await expect(page.locator(".bd-imprint").first()).toHaveAttribute("data-design", "dream");
     await expect(page.locator("#product-image")).toHaveAttribute("alt", /DREAM.*夢/);
     await page.locator("#ink").selectOption("gold");
@@ -41,6 +44,36 @@ for (const version of ["a", "b"]) {
     await page.getByRole("button", { name: "Add to bag" }).click();
     await expect(page.locator("#form-error")).toContainText("Choose a valid size");
     await expect(page.locator("#bag-count")).toHaveText("0");
+  });
+
+  test("Build " + version + ": front/back thumbnails and heart-side/back insignia", async ({page, request}) => {
+    await page.goto("/build-" + version + ".html");
+    await expect(page.locator("#product-image")).toHaveAttribute("src", "assets/ink-resolve-flatlay.webp");
+    await expect(page.locator("#product-image").locator("..")).toHaveAttribute("data-view", "front");
+    await expect(page.locator(".bd-image-panel > .bd-flatlay .bd-imprint-word")).toBeHidden();
+    await expect(page.locator(".bd-image-panel > .bd-flatlay .bd-imprint")).toHaveCSS("left", /[0-9.]+px/);
+
+    await page.getByRole("button", { name: "Show back view of FIGHT shirt" }).click();
+    await expect(page.locator("#product-image")).toHaveAttribute("src", "assets/ink-resolve-back-flatlay.webp");
+    await expect(page.locator("#product-image")).toHaveJSProperty("naturalWidth", 560);
+    await expect(page.locator("#product-image").locator("..")).toHaveAttribute("data-view", "back");
+    await expect(page.locator('[data-view-choice="back"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".bd-image-panel > .bd-flatlay .bd-imprint-word")).toBeVisible();
+    await expect(page.locator(".bd-image-panel > .bd-flatlay .bd-imprint-word")).toHaveCSS("font-weight", "900");
+    await expect(page.locator(".bd-image-panel > .bd-flatlay .bd-imprint-word")).toHaveText("FIGHT");
+
+    await page.getByRole("button", { name: "Select FLY and go to product" }).click();
+    await expect(page.locator("#product-image")).toHaveAttribute("alt", /Back.*FLY.*飛/);
+    await expect(page.locator(".bd-imprint-kanji")).toHaveText(["飛","飛","飛","飛"]);
+    await expect(page.locator(".bd-image-panel > .bd-flatlay .bd-imprint-word")).toHaveText("FLY");
+    await expect(page.locator('[data-view-choice="back"]')).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Show front view of FLY shirt" }).click();
+    await expect(page.locator("#product-image")).toHaveAttribute("src", "assets/ink-resolve-flatlay.webp");
+    await expect(page.locator(".bd-image-panel > .bd-flatlay .bd-imprint-word")).toBeHidden();
+
+    const backImage = await request.get("/assets/ink-resolve-back-flatlay.webp");
+    expect(backImage.ok()).toBe(true);
+    expect(backImage.headers()["content-type"]).toContain("image/webp");
   });
 
   test("Build " + version + ": quantity errors and persistent fake order", async ({
@@ -106,7 +139,7 @@ test("Build A: design buttons and all three pillars repaint the print immediatel
     await expect(page.locator(".bd-imprint-kanji")).toHaveText([kanji, kanji]);
   }
   await page.getByRole("button", { name: "FLY / 飛", exact: true }).click();
-  await expect(page.locator(".bd-imprint-kanji")).toHaveText(["飛", "飛"]);
+  await expect(page.locator(".bd-imprint-kanji")).toHaveText(["飛", "飛", "飛", "飛"]);
 });
 
 // prettier-ignore

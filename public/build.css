@@ -847,3 +847,85 @@ p {
   text-shadow: 0 0 0.04em rgb(255 255 255 / 45%);
   filter: brightness(1.12);
 }
+
+/* Gallery thumbnails are actual front/back shirt photographs with matching live ink layers. */
+.bd-view-switcher {
+  display: flex;
+  align-items: start;
+  gap: 0.8rem;
+  margin-block: 1rem 0.45rem;
+}
+
+.bd-view-thumb {
+  width: min(32%, 134px);
+  min-width: 98px;
+  padding: 0.3rem;
+  border: 1px solid #656168;
+  border-radius: 3px;
+  background: #1f1d1e;
+  color: var(--ivory);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.bd-view-thumb[aria-pressed="true"] {
+  border-color: var(--ivory);
+  box-shadow: 0 0 0 2px rgb(244 240 232 / 35%);
+}
+
+.bd-view-thumb:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.bd-view-thumb .bd-flatlay {
+  width: 100%;
+  margin-bottom: 0.3rem;
+}
+
+/* FRONT: restrained insignia over the wearer's left/heart side (viewer's right). */
+.bd-flatlay[data-view="front"] .bd-imprint {
+  top: 27%;
+  left: 60%;
+  width: 8%;
+  opacity: 0.89;
+  gap: 0;
+}
+
+.bd-flatlay[data-view="front"] .bd-imprint-word {
+  display: none;
+}
+
+.bd-flatlay[data-view="front"] .bd-imprint-kanji {
+  font-size: 4.7cqw;
+}
+
+/* BACK: the same emblem below a substantial, centered collection wordmark. */
+.bd-flatlay[data-view="back"] .bd-imprint {
+  top: 25%;
+  left: 50%;
+  width: 25%;
+  opacity: 0.94;
+  gap: 0.7cqw;
+}
+
+.bd-flatlay[data-view="back"] .bd-imprint-word {
+  display: block;
+  width: 175%;
+  margin-inline: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 4.7cqw;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.035em;
+  text-align: center;
+}
+
+.bd-flatlay[data-view="back"] .bd-imprint-kanji {
+  font-size: 13.7cqw;
+}
+
+/* A thumbnail stays a real preview; its ink proportions scale with its own photo. */
+.bd-flatlay--thumb .bd-imprint-ring::before {
+  border-width: 1px;
+}

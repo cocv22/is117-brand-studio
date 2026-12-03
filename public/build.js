@@ -61,23 +61,26 @@
     '<a class="bd-cta" href="#product">WEAR YOUR RESOLVE</a></div>',
   ].join("");
   // Student-approved relaxed-boxy, midweight white tee: natural controlled folds.
-  // One original AI-generated flat-lay photo supports all designs and finishes.
-  // The overlaid print changes immediately with each selection; no preview action.
-  const flatlay = (imageId, decorative = false) =>
-    '<div class="bd-flatlay">' +
-    '<img id="' + imageId + '" src="assets/ink-resolve-flatlay.webp" ' +
-    'width="560" height="373" ' +
-    (decorative
-      ? 'alt="" aria-hidden="true"'
-      : 'alt="White FIGHT shirt with a digitally simulated black-circle kanji print on a dark stone flat-lay"') +
-    ' />' +
+  // Both authentic-looking sides are separate AI-generated product concept photographs.
+  // The original approved front remains untouched; back is a matching new illustration.
+  const shirtImages = {
+    front: "assets/ink-resolve-flatlay.webp",
+    back: "assets/ink-resolve-back-flatlay.webp",
+  };
+  const flatlay = (imageId, decorative = false, view = "front", thumb = false) =>
+    '<div class="bd-flatlay' + (thumb ? ' bd-flatlay--thumb' : '') +
+    '" data-view="' + view + '">' +
+    '<img ' + (imageId ? 'id="' + imageId + '" ' : '') +
+    'src="' + shirtImages[view] + '" width="560" height="373" ' +
+    (decorative ? 'alt="" aria-hidden="true"' :
+      'alt="Front view of white FIGHT shirt with a small left-chest kanji symbol"') + ' />' +
     '<div class="bd-imprint" data-design="fight" data-ink="white" data-finish="matte" aria-hidden="true">' +
     '<span class="bd-imprint-word">FIGHT</span>' +
     '<span class="bd-imprint-ring"><span class="bd-imprint-kanji" lang="ja">闘</span></span>' +
     '</div></div>';
   const heroArt =
     '<div class="bd-hero-art bd-hero-photo">' + flatlay("hero-shirt", true) +
-    '<span class="bd-art-tag">01 / FIGHT — photo-based concept mockup</span></div>';
+    '<span class="bd-art-tag">01 / FIGHT · FRONT — photo-based concept mockup</span></div>';
   const pillars = Object.entries(names)
     .map(([key, item], i) =>
       '<button type="button" class="bd-pillar" data-pillar="' + key + '" aria-label="Select ' +
@@ -104,9 +107,15 @@
     '<div class="bd-pillar-grid">' + pillars + '</div>',
     '<p class="bd-pillar-line">Your path is not defined by a single moment. It is defined by how you continue.</p>',
     '</section><section id="product" class="bd-product bd-wrap" aria-labelledby="product-title">',
-    '<div class="bd-image-panel"><p class="bd-kicker">Instant product visualization / Digital mockup</p>',
+    '<div class="bd-image-panel"><p class="bd-kicker">Product gallery / Digital mockup</p>',
     flatlay("product-image"),
-    '<p class="bd-hint">Photorealistic generated shirt with fabric-blended digital ink. Product concept only; no manufactured item or real photography is represented.</p></div>',
+    '<div class="bd-view-switcher" role="group" aria-label="Choose T-shirt view">',
+    '<button type="button" class="bd-view-thumb" data-view-choice="front" aria-pressed="true" aria-label="Show front view of FIGHT shirt">',
+    flatlay(null, true, "front", true), '<span>Front</span></button>',
+    '<button type="button" class="bd-view-thumb" data-view-choice="back" aria-pressed="false" aria-label="Show back view of FIGHT shirt">',
+    flatlay(null, true, "back", true), '<span>Back</span></button></div>',
+    '<p class="bd-hint">Front: small heart-side emblem. Back: bold centered word over the same kanji. ' +
+    'Digital apparel concept only; no physical shirt or real product photography is represented.</p></div>',
     '<div class="bd-product-info"><p class="bd-kicker">Wear your resolve / One white T-shirt</p>',
     '<h2 id="product-title">Choose what drives you.</h2>',
     '<p class="bd-price">$28.00 <small>USD · fictional demo price</small></p>',
@@ -163,6 +172,7 @@
   const err = document.querySelector("#form-error");
   const orderErr = document.querySelector("#order-error");
   let chosen = "fight";
+  let selectedSide = "front";
   const printColors = {
     white: "#f4f0e8",
     crimson: "#db6574",
@@ -189,12 +199,29 @@
       print.style.setProperty("--print-color", printColors[ink.value] || printColors.white);
       print.classList.toggle("bd-imprint-shine", ink.value !== "white" && finish.value === "shine");
     });
-    document.querySelector("#product-image").alt =
-      "Photographic flat-lay concept of a white " + label + " T-shirt with a digitally " +
-      "composited " + kanji + " print in " + ink.value + " " + finish.value +
-      " ink inside a black circle";
+    document.querySelectorAll("[data-view-choice]").forEach((button) => {
+      const isActive = button.dataset.viewChoice === selectedSide;
+      button.setAttribute("aria-pressed", String(isActive));
+      button.setAttribute("aria-label", "Show " + button.dataset.viewChoice +
+        " view of " + label + " shirt");
+    });
+    for (const imageId of ["hero-shirt", "product-image"]) {
+      const image = document.getElementById(imageId);
+      const parent = image.closest(".bd-flatlay");
+      parent.dataset.view = selectedSide;
+      if (image.getAttribute("src") !== shirtImages[selectedSide]) {
+        image.src = shirtImages[selectedSide];
+      }
+      if (imageId === "product-image") {
+        image.alt = (selectedSide === "front"
+          ? "Front view of white " + label + " T-shirt with a small heart-side "
+          : "Back view of white " + label + " T-shirt with large centered " + label +
+            " wording above a ") + kanji + " emblem in " + ink.value + " " +
+          finish.value + " ink";
+      }
+    }
     document.querySelector(".bd-art-tag").textContent =
-      "01 / " + label + " — photo-based concept mockup";
+      "01 / " + label + " · " + selectedSide.toUpperCase() + " — photo-based concept mockup";
   };
   const setDesign = (value, scroll = false) => {
     if (!names[value]) return;
@@ -288,6 +315,12 @@
   });
   document.querySelectorAll("[data-design]").forEach((button) => {
     button.addEventListener("click", () => setDesign(button.dataset.design));
+  });
+  document.querySelectorAll("[data-view-choice]").forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedSide = button.dataset.viewChoice;
+      updateState();
+    });
   });
   ink.addEventListener("change", changeFinish);
   finish.addEventListener("change", updateState);
