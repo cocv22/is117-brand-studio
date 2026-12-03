@@ -54,7 +54,7 @@
   );
   const total = (lines) => lines.reduce((sum, line) => sum + PRICE * line.qty, 0);
   const heroText = [
-    '<div class="bd-hero-copy"><p class="bd-kicker">A statement of resolve / Collection 001</p>',
+    '<div class="bd-hero-copy"><p class="bd-kicker">A statement of resolve</p>',
     "<h1>The foundation of strength is <span class='bd-accent'>perseverance.</span></h1>",
     '<p class="bd-hero-lead">As long as you live, you have a chance.</p>',
     '<p class="bd-support">Fight. Dream. Fly. Wear what drives you forward.</p>',
@@ -80,12 +80,11 @@
     '</div></div>';
   const heroArt =
     '<div class="bd-hero-art bd-hero-photo">' + flatlay("hero-shirt", true) +
-    '<span class="bd-art-tag">01 / FIGHT · FRONT — photo-based concept mockup</span></div>';
+    '<span class="bd-art-tag">FIGHT · FRONT — photo-based concept mockup</span></div>';
   const pillars = Object.entries(names)
-    .map(([key, item], i) =>
+    .map(([key, item]) =>
       '<button type="button" class="bd-pillar" data-pillar="' + key + '" aria-label="Select ' +
-      item[0] + ' and go to product"><span class="bd-pillar-number">0' + (i + 1) +
-      ' / ' + item[0] + '</span><span lang="ja" class="bd-pillar-kanji">' + item[1] +
+      item[0] + ' and go to product"><span lang="ja" class="bd-pillar-kanji">' + item[1] +
       '</span><strong>' + item[0] + '</strong><span class="bd-pillar-description">' +
       item[3] + "</span></button>",
     ).join("");
@@ -102,7 +101,7 @@
       (mode === "a" ? "product" : "story") + '">',
     mode === "a" ? heroArt + heroText : heroText + heroArt,
     '</section><section class="bd-pillars bd-wrap" aria-labelledby="pillars-title">',
-    '<p class="bd-kicker">Collection 001 / Three pillars</p>',
+    '<p class="bd-kicker">Three pillars</p>',
     '<h2 id="pillars-title">Three symbols. One resolve.</h2>',
     '<div class="bd-pillar-grid">' + pillars + '</div>',
     '<p class="bd-pillar-line">Your path is not defined by a single moment. It is defined by how you continue.</p>',
@@ -120,34 +119,34 @@
     '<h2 id="product-title">Choose what drives you.</h2>',
     '<p class="bd-price">$28.00 <small>USD · fictional demo price</small></p>',
     '<form id="build-form" class="bd-controls" novalidate>',
-    '<fieldset><legend>01 / Design</legend><div class="bd-design-choices">',
+    '<fieldset><legend>Design</legend><div class="bd-design-choices">',
     '<button type="button" class="bd-design-button" data-design="fight" aria-pressed="true">FIGHT / 闘</button>',
     '<button type="button" class="bd-design-button" data-design="dream" aria-pressed="false">DREAM / 夢</button>',
     '<button type="button" class="bd-design-button" data-design="fly" aria-pressed="false">FLY / 飛</button>',
     '</div><p id="design-description" class="bd-description" aria-live="polite">To the opponents you will face.</p></fieldset>',
-    '<div class="bd-grid-two"><div class="bd-field"><label for="ink">02 / Kanji color</label>',
+    '<div class="bd-grid-two"><div class="bd-field"><label for="ink">Kanji color</label>',
     '<select id="ink"><option value="white">White</option><option value="crimson">Crimson</option>',
     '<option value="gold">Gold</option><option value="skyblue">Sky blue</option></select></div>',
-    '<div class="bd-field"><label for="finish">03 / Finish</label><select id="finish">',
+    '<div class="bd-field"><label for="finish">Finish</label><select id="finish">',
     '<option value="matte">Matte</option><option value="shine">Shine</option></select></div></div>',
-    '<div class="bd-grid-two"><div class="bd-field"><label for="shirt-size">04 / Size (required)</label>',
+    '<div class="bd-grid-two"><div class="bd-field"><label for="shirt-size">Size (required)</label>',
     '<select id="shirt-size"><option value="">Choose a size</option>',
     '<option value="S">S</option><option value="M">M</option>',
     '<option value="L">L</option><option value="XL">XL</option></select></div>',
-    '<div class="bd-field"><label for="quantity">05 / Quantity</label>',
+    '<div class="bd-field"><label for="quantity">Quantity</label>',
     '<input id="quantity" type="number" min="1" max="99" step="1" value="1" required /></div></div>',
     '<p id="form-error" class="bd-error" role="alert" hidden></p>',
     '<button type="submit" class="bd-button bd-button-light bd-button-wide">Add to bag</button>',
     '<p class="bd-hint">Fictional options only. No payment, accounts, shipping, or customer information.</p>',
     '</form></div></section>',
     '<section class="bd-checkout bd-wrap" aria-label="Fake cart and order history">',
-    '<div id="cart"><p class="bd-kicker">06 / Review</p><h2 class="bd-section-title">Your bag <span id="bag-count">0</span></h2>',
+    '<div id="cart"><p class="bd-kicker">Review</p><h2 class="bd-section-title">Your bag <span id="bag-count">0</span></h2>',
     '<div class="bd-card"><p id="empty-bag" class="bd-hint">Your bag is empty.</p>',
     '<ul id="bag-items" class="bd-cart-list"></ul><div class="bd-total">Total <strong id="bag-total">$0.00</strong></div>',
     '<button type="button" id="place-order" class="bd-button bd-button-light bd-button-wide" disabled>Place fake order</button>',
     '<p id="order-error" class="bd-error" role="alert" hidden></p><p id="confirmation" class="bd-confirmation" role="status" hidden></p>',
     '<p class="bd-hint">Fake order only, stored in this browser. No real purchase.</p></div></div>',
-    '<div id="order-history"><p class="bd-kicker">07 / Same browser after reload</p>',
+    '<div id="order-history"><p class="bd-kicker">Same browser after reload</p>',
     '<h2 class="bd-section-title">Order history.</h2><div class="bd-card">',
     '<p id="history-empty" class="bd-hint">No demo orders yet.</p><ul id="history-list" class="bd-history-list"></ul>',
     '<button id="clear-history" type="button" class="bd-button">Clear demo history</button>',
@@ -155,7 +154,7 @@
     '<p class="bd-hint">Records remain after a reload on this browser and device, but disappear if you clear site data. Neither version sends orders to a server.</p>',
     '</div></div></section>',
     '<section class="bd-detail-section bd-wrap" aria-labelledby="details-title">',
-    '<p class="bd-kicker">08 / Honest product details</p><h2 class="bd-section-title" id="details-title">Know your choice.</h2>',
+    '<p class="bd-kicker">Honest product details</p><h2 class="bd-section-title" id="details-title">Know your choice.</h2>',
     '<details><summary>Demo sizing</summary><p>Sizes S, M, L, and XL are selectable. Actual measurements and fit are not verified.</p></details>',
     '<details><summary>Design and finish</summary><p>Draft kanji artwork FIGHT / 闘, DREAM / 夢, and FLY / 飛. English messages are creative copy, not literal translations. White ink is matte only.</p></details>',
     '<details><summary>Delivery and returns</summary><p>Fictional demonstration only. No inventory, delivery or returns are offered.</p></details>',
@@ -221,7 +220,7 @@
       }
     }
     document.querySelector(".bd-art-tag").textContent =
-      "01 / " + label + " · " + selectedSide.toUpperCase() + " — photo-based concept mockup";
+      label + " · " + selectedSide.toUpperCase() + " — photo-based concept mockup";
   };
   const setDesign = (value, scroll = false) => {
     if (!names[value]) return;
