@@ -186,7 +186,6 @@ No fake scarcity, testimonials, authority, or unverified product claims.
 - Continue to preserve the original `index.html` legacy storefront and the previously completed milestones; do not merge or publish this revision until the student approves the PR.
 - Link final results to the Build review issue [#11](https://github.com/cocv22/is117-brand-studio/issues/11) and report actual CI findings and manual checks separately.
 
-
 #### Approved blank T-shirt base — visual freeze (December 2026)
 
 The learner approved a new original photographic base for Build A/B (before the final kanji polish). The choice is **textured editorial flat-lay** on dark charcoal stone, **relaxed-boxy** silhouette, **slim classic ribbed crewneck**, **moderately dropped/wider sleeves**, **regular hip-length hem**, **midweight cotton appearance (approximately 180–210 GSM, visual reference only)**, and **natural controlled folds**. The generated artwork is a design visualization, not a photographed manufactured product. The blank base is approved; kanji composition and placement remain a separate review decision. Both A/B variants continue sharing one image and immediate print switching. This change stays inside PR #13 until the learner separately authorizes merge/publication.
