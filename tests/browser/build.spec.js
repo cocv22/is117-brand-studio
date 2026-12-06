@@ -240,3 +240,22 @@ test("Improve record links the live versions, source, issues, and pending human 
   await expect(page.locator('#improve a[href*="/issues/17"]')).toHaveCount(3);
   await expect(page.locator("#improve")).toContainText("Human review still required");
 });
+
+
+// The same small-format FLY kanji badge is the browser-tab icon on every branded page.
+// prettier-ignore
+test("FLY kanji favicon is served and linked on all storefront pages", async ({page, request}) => {
+  const favicon = await request.get("/favicon.svg?v=fly-20261205");
+  expect(favicon.ok()).toBe(true);
+  expect(favicon.headers()["content-type"]).toContain("image/svg+xml");
+  const svg = await favicon.text();
+  expect(svg).toContain("Never Say Never — FLY kanji");
+  expect(svg).toContain('fill="#181619"');
+  expect(svg).toContain('fill="#fffdf6"');
+  for (const path of ["index.html", "build-a.html", "build-b.html", "build-ab.html", "research.html", "studio.html", "styleguide.html", "explorations/index.html"]) {
+    await page.goto("/" + path);
+    const expected = path.startsWith("explorations/") ? "../favicon.svg?v=fly-20261205" : "favicon.svg?v=fly-20261205";
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", expected);
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute("type", "image/svg+xml");
+  }
+});
