@@ -208,4 +208,4 @@ After the approved Build A/B visuals and the live heading-cache cleanup had been
 
 ### Independent shopping test confirmation
 
-The student later confirmed that the teammate independently placed a fictional order and retrieved the same reference and total after reload. See [issue #17 confirmation](https://github.com/cocv22/is117-brand-studio/issues/17#issuecomment-7463081886). This supersedes the pending checkout-test status above, but does not establish the exact configuration, build, specific hesitation, or separate before/after retry.
+The student later confirmed that the teammate independently placed a fictional order and retrieved the same reference and total after reload. See [issue #17 confirmation](https://github.com/cocv22/is117-brand-studio/issues/17#issuecomment-7463081886). This supersedes the pending checkout-test status above. The student also [confirmed a repeat after the Order history improvements](https://github.com/cocv22/is117-brand-studio/issues/17#issuecomment-7463102471). The exact configuration, build, specific hesitation and comparative improvement remain unreported.
