@@ -150,6 +150,16 @@
           <a href="https://github.com/cocv22/is117-brand-studio/issues/11">peer feedback issue #11</a>.
         </p>
         <p>
+          <strong>Previous observed and rechecked fix:</strong> The student
+          previously noticed that decorative numbering still appeared after
+          a code cleanup. We traced the problem to cached script URLs,
+          changed both builds to request fresh assets in
+          <a href="https://github.com/cocv22/is117-brand-studio/pull/15">PR #15</a>,
+          and the student confirmed the published headings looked right.
+          This is an actual student-observed problem and retest, not a claim
+          that a classmate struggled with the shopping task.
+        </p>
+        <p>
           <strong>Improvement opportunity (code review, not a peer-observed error):</strong>
           after reloading, a shopper might have to scroll to find the saved
           order's reference and total. The checkout previously showed
@@ -170,8 +180,13 @@
           <strong>Automated checks:</strong> Browser tests cover the new links
           in Build A and B, DREAM / gold matte / size M / two shirts totaling
           $56.00, a fictional reference that persists on reload, and narrow
-          phone-layout overflow. The latest checked build and pull request
-          are linked from <a href="https://github.com/cocv22/is117-brand-studio/issues/17">issue #17</a>.
+          phone-layout overflow.
+          <a href="https://github.com/cocv22/is117-brand-studio/actions/runs/47586391639">31 Chromium browser tests passed</a>
+          in the draft feature branch.
+          <a href="https://github.com/cocv22/is117-brand-studio/pull/18">PR #18</a>
+          contains the change, and
+          <a href="https://github.com/cocv22/is117-brand-studio/issues/17">issue #17</a>
+          tracks the human retry.
         </p>
         <p>
           <strong>Human review still required:</strong> Give the same classmate
