@@ -942,6 +942,41 @@ p {
   border-width: 1px;
 }
 
+/* On narrow viewports, keep the printed kanji sharp and avoid iOS compositing
+   artifacts from blend modes, fractional blur, clipped outlines, and rotation.
+   The underlying approved shirt photos are unchanged. */
+@media (width <= 540px) {
+  .bd-imprint {
+    mix-blend-mode: normal;
+    filter: none;
+    transform: translateX(-50%);
+  }
+
+  .bd-imprint-ring {
+    transform: none;
+  }
+
+  .bd-imprint-ring::before,
+  .bd-imprint-ring::after {
+    content: none;
+  }
+
+  .bd-imprint-kanji {
+    filter: none;
+    text-shadow: none;
+    transform: none;
+  }
+
+  .bd-flatlay[data-view="front"] .bd-imprint {
+    width: 10%;
+    opacity: 1;
+  }
+
+  .bd-flatlay[data-view="front"] .bd-imprint-kanji {
+    font-size: 6cqw;
+  }
+}
+
 /* IMPROVE-001 (#17): a direct, keyboard-friendly path to persistent demo orders. */
 #order-history {
   scroll-margin-top: 2rem;
