@@ -193,7 +193,6 @@ test("Both Builds request the unnumbered storefront script with a fresh asset UR
   expect(source).not.toContain("02 / Kanji color");
 });
 
-
 // IMPROVE-001 (#17): a novice should be able to locate the same saved order
 // after refresh without hunting through the lower half of the storefront.
 // prettier-ignore
