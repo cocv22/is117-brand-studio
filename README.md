@@ -38,12 +38,12 @@ The student directed the brand concept, design choices, revisions and manual ver
 
 ## Feedback and verification
 
-| Evidence | Result |
-| --- | --- |
-| [Peer feedback #11](https://github.com/cocv22/is117-brand-studio/issues/11) | General positive visual feedback; no measured A/B winner |
-| [PR #15](https://github.com/cocv22/is117-brand-studio/pull/15) | Removed decorative numbering and refreshed cached assets |
-| [PR #18](https://github.com/cocv22/is117-brand-studio/pull/18) | NSN branding, Order history navigation and saved-order shortcut |
-| [PR #19](https://github.com/cocv22/is117-brand-studio/pull/19) | Mobile imprint correction; 33 Chromium tests passed |
+| Evidence                                                                    | Result                                                                          |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| [Peer feedback #11](https://github.com/cocv22/is117-brand-studio/issues/11) | General positive visual feedback; no measured A/B winner                        |
+| [PR #15](https://github.com/cocv22/is117-brand-studio/pull/15)              | Removed decorative numbering and refreshed cached assets                        |
+| [PR #18](https://github.com/cocv22/is117-brand-studio/pull/18)              | NSN branding, Order history navigation and saved-order shortcut                 |
+| [PR #19](https://github.com/cocv22/is117-brand-studio/pull/19)              | Mobile imprint correction; 33 Chromium tests passed                             |
 | [Improve issue #17](https://github.com/cocv22/is117-brand-studio/issues/17) | Student-reported checkout persistence, mobile layout, links and branding checks |
 
 The student verified a DREAM / gold matte / size M / quantity two order with the same reference and $56.00 total after reload. The student subsequently confirmed the corrected mobile image works fine. These are self-tests, not independent peer tests. The required classmate shopping task and retry have not yet been documented.
