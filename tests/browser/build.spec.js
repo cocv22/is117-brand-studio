@@ -201,7 +201,7 @@ test("Both Builds request the unnumbered storefront script with a fresh asset UR
   for (const version of ["a", "b"]) {
     await page.goto("/build-" + version + ".html");
     await expect(page.locator('script[src="build.js?v=20261205-improve-history"]')).toHaveCount(1);
-    await expect(page.locator('link[rel="stylesheet"][href="build.css?v=20261205-improve-history"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="stylesheet"][href="build.css?v=20261206-mobile-ink-cleanup"]')).toHaveCount(1);
     await expect(page.locator("legend")).toHaveText("Design");
     await expect(page.locator('label[for="ink"]')).toHaveText("Kanji color");
     await expect(page.locator("#cart .bd-kicker")).toHaveText("Review");
