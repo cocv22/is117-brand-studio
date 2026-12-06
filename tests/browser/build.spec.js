@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 
 // Mobile print stays crisp without expensive blend/filter/clip compositing layers.
 // iOS Safari's actual GPU output requires a separate human device verification.
+// prettier-ignore
 test("Mobile shirt imprint uses safe compositing with a legible chest emblem", async ({
   page,
 }) => {
