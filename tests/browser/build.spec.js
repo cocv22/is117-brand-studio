@@ -192,3 +192,52 @@ test("Both Builds request the unnumbered storefront script with a fresh asset UR
   expect(source).not.toContain("01 / Design");
   expect(source).not.toContain("02 / Kanji color");
 });
+
+
+// IMPROVE-001 (#17): a novice should be able to locate the same saved order
+// after refresh without hunting through the lower half of the storefront.
+// prettier-ignore
+for (const version of ["a", "b"]) {
+  test("Improve " + version + ": history link and post-save shortcut preserve reference and total", async ({page}) => {
+    await page.setViewportSize({width: 375, height: 812});
+    await page.goto("/build-" + version + ".html");
+    const historyNav = page.getByRole("link", {name: "Order history", exact: true});
+    await expect(historyNav).toHaveAttribute("href", "#order-history");
+    await historyNav.click();
+    await expect(page).toHaveURL(/#order-history$/);
+    await expect(page.getByRole("heading", {name: "Order history."})).toBeVisible();
+    await page.getByRole("button", {name: "Select DREAM and go to product"}).click();
+    await page.locator("#ink").selectOption("gold");
+    await page.locator("#finish").selectOption("matte");
+    await page.locator("#shirt-size").selectOption("M");
+    await page.locator("#quantity").fill("2");
+    await page.getByRole("button", {name: "Add to bag"}).click();
+    await expect(page.locator("#bag-total")).toHaveText("$56.00");
+    await page.getByRole("button", {name: "Place fake order"}).click();
+    const ref = (await page.locator("#confirmation").innerText()).match(/NSN-[A-Z0-9-]+/)[0];
+    const shortcut = page.getByRole("link", {name: "View saved order"});
+    await expect(shortcut).toHaveAttribute("href", "#order-history");
+    await shortcut.click();
+    await expect(page).toHaveURL(/#order-history$/);
+    await expect(page.locator("#history-list")).toContainText(ref);
+    await expect(page.locator("#history-list")).toContainText("$56.00");
+    await page.reload();
+    await historyNav.click();
+    await expect(page.locator("#history-list")).toContainText(ref);
+    await expect(page.locator("#history-list")).toContainText("$56.00");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow).toBe(false);
+  });
+}
+
+// IMPROVE-001 (#17): submission links to the dedicated Improve anchor and evidence.
+// prettier-ignore
+test("Improve record links the live versions, source, issues, and pending human retry honestly", async ({page}) => {
+  await page.goto("/build-ab.html#improve");
+  await expect(page.locator("#improve-title")).toHaveText("Make saved orders easy to find.");
+  await expect(page.locator('#improve a[href="build-a.html"]')).toHaveCount(1);
+  await expect(page.locator('#improve a[href="build-b.html"]')).toHaveCount(1);
+  await expect(page.locator('#improve a[href*="/issues/11"]')).toHaveCount(2);
+  await expect(page.locator('#improve a[href*="/issues/17"]')).toHaveCount(3);
+  await expect(page.locator("#improve")).toContainText("Human review still required");
+});

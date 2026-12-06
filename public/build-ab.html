@@ -135,6 +135,71 @@
           The original SVG artworks remain in the repository.
         </p>
       </section>
+      <section class="bd-detail-section" id="improve" aria-labelledby="improve-title">
+        <p class="bd-kicker">Review 4 / Improve / December 2026</p>
+        <h2 class="bd-section-title" id="improve-title">Make saved orders easy to find.</h2>
+        <p class="bd-support">
+          <strong>Launch choice:</strong> <a href="build-a.html">Build A — product first</a>.
+          The photo, design controls and simulated shopping flow are visible
+          earlier. <a href="build-b.html">Build B — story first</a> remains
+          published for comparison. This is a design choice, not a measured
+          conversion or A/B winner.
+        </p>
+        <p>
+          <strong>Peer feedback already received:</strong> A classmate described
+          the storefront as smooth-looking overall with no major objections.
+          That was general visual feedback; it did not identify a specific
+          shopping slowdown or include a confirmed retry. See
+          <a href="https://github.com/cocv22/is117-brand-studio/issues/11">peer feedback issue #11</a>.
+        </p>
+        <p>
+          <strong>Improvement opportunity (code review, not a peer-observed error):</strong>
+          after reloading, a shopper might have to scroll to find the saved
+          order's reference and total. The checkout previously showed
+          Order history at the bottom, but there was no direct header link.
+          This is a usability hypothesis to verify with the real reviewer.
+        </p>
+        <p>
+          <strong>Change made:</strong> Both storefronts now link to
+          <strong>Order history</strong> from the top navigation. A successful
+          demo order also displays <strong>View saved order</strong> beside
+          the reference and total, linking directly to the persisted history.
+          The browser still saves only fictional orders in localStorage. No
+          actual payment, email, or personal data is collected.
+          <a href="https://github.com/cocv22/is117-brand-studio/issues/17">Improve issue #17</a>
+          tracks the change and classmate retry.
+        </p>
+        <p class="bd-support">
+          <strong>Automated checks:</strong> Browser tests cover the new links
+          in Build A and B, DREAM / gold matte / size M / two shirts totaling
+          $56.00, a fictional reference that persists on reload, and narrow
+          phone-layout overflow. The latest checked build and pull request
+          are linked from <a href="https://github.com/cocv22/is117-brand-studio/issues/17">issue #17</a>.
+        </p>
+        <p>
+          <strong>Human review still required:</strong> Give the same classmate
+          an uncoached attempt to explain the offer, select size M and quantity
+          two, place a fictional order, reload, and find the identical saved
+          reference and $56.00 total. Note actual hesitations. Have that same
+          classmate repeat the task using the revised history links and record
+          what changed. Neither a peer slowdown nor a successful peer retry
+          is claimed until observed and documented. If the reviewer is not
+          available, record the request in issue #17 and contact Professor
+          Williams.
+        </p>
+        <p class="bd-support">
+          <strong>Presentation route:</strong> Open Build A, select DREAM and
+          gold matte, choose M and quantity two, add the shirt, verify $56,
+          save a fake order, use View saved order, reload, then use the Order
+          history link and compare the same reference and total. Show Build B
+          afterward to explain why Build A is the preferred presentation.
+        </p>
+        <p class="bd-support">
+          <a href="https://github.com/cocv22/is117-brand-studio">Source repository</a>
+          · <a href="https://github.com/cocv22/is117-brand-studio/issues/11">Previous peer review</a>
+          · <a href="https://github.com/cocv22/is117-brand-studio/issues/17">Improve feedback and retry</a>.
+        </p>
+      </section>
     </main>
     <footer class="bd-footer bd-wrap">
       <span>NEVER SAY NEVER / BUILD A/B</span>

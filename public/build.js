@@ -95,7 +95,8 @@
     '<nav class="bd-nav" aria-label="Build versions">',
     '<a href="build-a.html"' + (mode === "a" ? ' aria-current="page"' : "") + '>Build A</a>',
     '<a href="build-b.html"' + (mode === "b" ? ' aria-current="page"' : "") + '>Build B</a>',
-    '<a href="build-ab.html">Build A/B record</a></nav>',
+    '<a href="build-ab.html">Build A/B record</a>',
+    '<a href="#order-history">Order history</a></nav>',
     '<a href="#cart" class="bd-nav">Bag <span id="nav-count">0</span></a></header>',
     '<main id="main"><section class="bd-hero bd-wrap bd-hero--' +
       (mode === "a" ? "product" : "story") + '">',
@@ -146,7 +147,7 @@
     '<button type="button" id="place-order" class="bd-button bd-button-light bd-button-wide" disabled>Place fake order</button>',
     '<p id="order-error" class="bd-error" role="alert" hidden></p><p id="confirmation" class="bd-confirmation" role="status" hidden></p>',
     '<p class="bd-hint">Fake order only, stored in this browser. No real purchase.</p></div></div>',
-    '<div id="order-history"><p class="bd-kicker">Same browser after reload</p>',
+    '<div id="order-history" tabindex="-1"><p class="bd-kicker">Same browser after reload</p>',
     '<h2 class="bd-section-title">Order history.</h2><div class="bd-card">',
     '<p id="history-empty" class="bd-hint">No demo orders yet.</p><ul id="history-list" class="bd-history-list"></ul>',
     '<button id="clear-history" type="button" class="bd-button">Clear demo history</button>',
@@ -383,6 +384,11 @@
       "Fake order saved: " + reference + " · " + money(total(order.lines)) +
       ". Reload this page to find the same reference and total in Order history.",
     );
+    const historyLink = document.createElement("a");
+    historyLink.href = "#order-history";
+    historyLink.className = "bd-confirmation-link";
+    historyLink.textContent = "View saved order";
+    document.querySelector("#confirmation").append(historyLink);
   });
   document.querySelector("#clear-history").addEventListener("click", () => {
     try {
