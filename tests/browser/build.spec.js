@@ -179,14 +179,14 @@ test("Both builds show clean unnumbered section labels and pillar cards", async 
 test("Both Builds request the unnumbered storefront script with a fresh asset URL", async ({page, request}) => {
   for (const version of ["a", "b"]) {
     await page.goto("/build-" + version + ".html");
-    await expect(page.locator('script[src="build.js?v=20261203-heading-cleanup"]')).toHaveCount(1);
-    await expect(page.locator('link[rel="stylesheet"][href="build.css?v=20261203-heading-cleanup"]')).toHaveCount(1);
+    await expect(page.locator('script[src="build.js?v=20261205-improve-history"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="stylesheet"][href="build.css?v=20261205-improve-history"]')).toHaveCount(1);
     await expect(page.locator("legend")).toHaveText("Design");
     await expect(page.locator('label[for="ink"]')).toHaveText("Kanji color");
     await expect(page.locator("#cart .bd-kicker")).toHaveText("Review");
     await expect(page.locator(".bd-pillar-number")).toHaveCount(0);
   }
-  const script = await request.get("/build.js?v=20261203-heading-cleanup");
+  const script = await request.get("/build.js?v=20261205-improve-history");
   expect(script.ok()).toBe(true);
   const source = await script.text();
   expect(source).not.toContain("01 / Design");
