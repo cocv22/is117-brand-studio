@@ -1,5 +1,26 @@
 import { test, expect } from "@playwright/test";
 
+// Mobile print stays crisp without expensive blend/filter/clip compositing layers.
+// iOS Safari's actual GPU output requires a separate human device verification.
+// prettier-ignore
+test("Mobile shirt imprint uses safe compositing with a legible chest emblem", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/build-a.html");
+  const front = page.locator(".bd-image-panel > .bd-flatlay");
+  const imprint = front.locator(".bd-imprint");
+  await expect(imprint).toHaveCSS("mix-blend-mode", "normal");
+  await expect(imprint).toHaveCSS("filter", "none");
+  await expect(front.locator(".bd-imprint-ring")).toHaveCSS("transform", "none");
+  await expect(front.locator(".bd-imprint-kanji")).toHaveCSS("filter", "none");
+  const ringSize = await front.locator(".bd-imprint-ring").boundingBox();
+  expect(ringSize?.width).toBeGreaterThan(30);
+  await page.getByRole("button", { name: "Show back view of FIGHT shirt" }).click();
+  await expect(imprint).toHaveCSS("mix-blend-mode", "normal");
+  await expect(front.locator(".bd-imprint-word")).toBeVisible();
+});
+
 // prettier-ignore
 for (const version of ["a", "b"]) {
   test("Build " + version + ": instant photographic preview, color, and invalid size", async ({
@@ -180,7 +201,7 @@ test("Both Builds request the unnumbered storefront script with a fresh asset UR
   for (const version of ["a", "b"]) {
     await page.goto("/build-" + version + ".html");
     await expect(page.locator('script[src="build.js?v=20261205-improve-history"]')).toHaveCount(1);
-    await expect(page.locator('link[rel="stylesheet"][href="build.css?v=20261205-improve-history"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="stylesheet"][href="build.css?v=20261206-mobile-ink-cleanup"]')).toHaveCount(1);
     await expect(page.locator("legend")).toHaveText("Design");
     await expect(page.locator('label[for="ink"]')).toHaveText("Kanji color");
     await expect(page.locator("#cart .bd-kicker")).toHaveText("Review");
