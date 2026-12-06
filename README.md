@@ -46,7 +46,7 @@ The student directed the brand concept, design choices, revisions and manual ver
 | [PR #19](https://github.com/cocv22/is117-brand-studio/pull/19)              | Mobile imprint correction; 33 Chromium tests passed                             |
 | [Improve issue #17](https://github.com/cocv22/is117-brand-studio/issues/17) | Student-reported checkout persistence, mobile layout, links and branding checks |
 
-The student verified a DREAM / gold matte / size M / quantity two order with the same reference and $56.00 total after reload. The student subsequently confirmed the corrected mobile image works fine. These are self-tests, not independent peer tests. The student later [confirmed an independent classmate shopping pass](https://github.com/cocv22/is117-brand-studio/issues/17#issuecomment-7463081886): the teammate placed a fictional order and retrieved the same reference and total after reload without assistance. A separate before/after retry remains unconfirmed.
+The student verified a DREAM / gold matte / size M / quantity two order with the same reference and $56.00 total after reload. The student subsequently confirmed the corrected mobile image works fine. These are self-tests, not independent peer tests. The student later [confirmed an independent classmate shopping pass](https://github.com/cocv22/is117-brand-studio/issues/17#issuecomment-7463081886): the teammate placed a fictional order and retrieved the same reference and total after reload without assistance. The student also [confirmed a repeat attempt after the Order history improvements](https://github.com/cocv22/is117-brand-studio/issues/17#issuecomment-7463102471). Specific hesitation and comparative results were not reported.
 
 ## Run locally
 
