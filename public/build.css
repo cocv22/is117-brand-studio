@@ -113,15 +113,28 @@ p {
 }
 
 .bd-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-size: 0.96rem;
   font-weight: 850;
   letter-spacing: -0.045em;
   text-decoration: none;
 }
 
+.bd-logo-mark {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
 .bd-nav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.4rem;
 }
 
@@ -927,4 +940,31 @@ p {
 /* A thumbnail stays a real preview; its ink proportions scale with its own photo. */
 .bd-flatlay-thumb .bd-imprint-ring::before {
   border-width: 1px;
+}
+
+/* IMPROVE-001 (#17): a direct, keyboard-friendly path to persistent demo orders. */
+#order-history {
+  scroll-margin-top: 2rem;
+}
+
+.bd-confirmation-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.7rem;
+  border: 1px solid var(--gold);
+  padding: 0.45rem 0.8rem;
+  color: var(--ivory);
+  font-weight: 750;
+  text-decoration: underline;
+}
+
+.bd-confirmation-link:hover {
+  border-color: var(--ivory);
+  background: #38312e;
+}
+
+.bd-confirmation-link:focus-visible {
+  outline: 3px solid var(--ivory);
+  outline-offset: 3px;
 }

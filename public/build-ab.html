@@ -9,14 +9,17 @@
       content="Never Say Never Build A/B comparison, two demo shopping experiences, test plan, and peer-review record."
     />
     <title>Build A/B — Never Say Never</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=nsn-serif-image1-20261205" />
     <link rel="stylesheet" href="build.css" />
   </head>
   <body>
     <a class="bd-skip" href="#main">Skip to main content</a>
     <div class="bd-note">IS117 / BUILD A/B / DECEMBER 2026</div>
     <header class="bd-header bd-wrap">
-      <a class="bd-logo" href="build-ab.html">NEVER SAY NEVER</a>
+      <a class="bd-logo" href="build-ab.html">
+        <img class="bd-logo-mark" src="favicon.svg?v=nsn-serif-image1-20261205" alt="" aria-hidden="true" width="42" height="42" />
+        NEVER SAY NEVER
+      </a>
       <nav class="bd-nav" aria-label="Project navigation">
         <a href="build-a.html">Build A</a>
         <a href="build-b.html">Build B</a>
@@ -74,21 +77,18 @@
           No names, addresses, or real payment details are collected.
         </p>
         <p class="bd-support">
-          <strong>Automated check results:</strong> Revision PR #13 passed
-          <a href="https://github.com/cocv22/is117-brand-studio/actions/runs/47022780839">GitHub Actions run 47022780839</a>
-          on December 3, 2026: repository formatting, HTML/CSS/JavaScript lint,
-          local server tests, and <strong>24 Chromium browser tests</strong>.
-          Tests cover the fabric-blended kanji print presentation,
-          instant FIGHT / DREAM / FLY switching in both builds,
-          interactive pillars, color and finish updates, realistic image loading,
-          invalid size and quantity, the $56 demo total, order history after
-          reload, shared history between A and B, and 375px mobile layout.
-          The original product demo remains preserved. Build CSS is hand-arranged
-          and excluded from Prettier, but still passes Stylelint. Human visual
-          confirmation on the final published URL and uncoached classmate
-          feedback remain pending. Source and setup:
-          <a href="https://github.com/cocv22/is117-brand-studio">repository</a>,
-          <a href="https://github.com/cocv22/is117-brand-studio/blob/main/README.md">README</a>.
+          <strong>Verified baseline:</strong>
+          <a href="https://github.com/cocv22/is117-brand-studio/actions/runs/47027864327">The most recent published main build before Improve</a>
+          passed its automated checks and GitHub Pages deployment.
+          Its Playwright suite passed 28 Chromium browser tests for the
+          storefront, including instant FIGHT / DREAM / FLY switching,
+          front/back gallery, size and quantity validation, $56 totals,
+          persistent order history, and 375px mobile layout. The updated
+          Improve test results are recorded in its linked GitHub issue
+          and PR. The student approved the published visuals and
+          confirmed that the numbered headings were removed. The classmate
+          reported a smooth appearance, but the full uncoached shopping
+          journey and repeat attempt remain unverified.
         </p>
       </section>
       <section class="bd-detail-section" aria-labelledby="review-title">
@@ -133,6 +133,86 @@
           The student approved the final visuals and later verified the
           published, unnumbered storefront pages.
           The original SVG artworks remain in the repository.
+        </p>
+      </section>
+      <section class="bd-detail-section" id="improve" aria-labelledby="improve-title">
+        <p class="bd-kicker">Review 4 / Improve / December 2026</p>
+        <h2 class="bd-section-title" id="improve-title">Make saved orders easy to find.</h2>
+        <p class="bd-support">
+          <strong>Launch choice:</strong> <a href="build-a.html">Build A — product first</a>.
+          The photo, design controls and simulated shopping flow are visible
+          earlier. <a href="build-b.html">Build B — story first</a> remains
+          published for comparison. This is a design choice, not a measured
+          conversion or A/B winner.
+        </p>
+        <p>
+          <strong>Peer feedback already received:</strong> A classmate described
+          the storefront as smooth-looking overall with no major objections.
+          That was general visual feedback; it did not identify a specific
+          shopping slowdown or include a confirmed retry. See
+          <a href="https://github.com/cocv22/is117-brand-studio/issues/11">peer feedback issue #11</a>.
+        </p>
+        <p>
+          <strong>Previous observed and rechecked fix:</strong> The student
+          previously noticed that decorative numbering still appeared after
+          a code cleanup. We traced the problem to cached script URLs,
+          changed both builds to request fresh assets in
+          <a href="https://github.com/cocv22/is117-brand-studio/pull/15">PR #15</a>,
+          and the student confirmed the published headings looked right.
+          This is an actual student-observed problem and retest, not a claim
+          that a classmate struggled with the shopping task.
+        </p>
+        <p>
+          <strong>Improvement opportunity (code review, not a peer-observed error):</strong>
+          after reloading, a shopper might have to scroll to find the saved
+          order's reference and total. The checkout previously showed
+          Order history at the bottom, but there was no direct header link.
+          This is a usability hypothesis to verify with the real reviewer.
+        </p>
+        <p>
+          <strong>Change made:</strong> Both storefronts now link to
+          <strong>Order history</strong> from the top navigation. A successful
+          demo order also displays <strong>View saved order</strong> beside
+          the reference and total, linking directly to the persisted history.
+          The browser still saves only fictional orders in localStorage. No
+          actual payment, email, or personal data is collected.
+          <a href="https://github.com/cocv22/is117-brand-studio/issues/17">Improve issue #17</a>
+          tracks the change and classmate retry.
+        </p>
+        <p class="bd-support">
+          <strong>Automated checks:</strong> Browser tests cover the new links
+          in Build A and B, DREAM / gold matte / size M / two shirts totaling
+          $56.00, a fictional reference that persists on reload, and narrow
+          phone-layout overflow.
+          <a href="https://github.com/cocv22/is117-brand-studio/actions/runs/47586391639">31 Chromium browser tests passed</a>
+          in the draft feature branch.
+          <a href="https://github.com/cocv22/is117-brand-studio/pull/18">PR #18</a>
+          contains the change, and
+          <a href="https://github.com/cocv22/is117-brand-studio/issues/17">issue #17</a>
+          tracks the human retry.
+        </p>
+        <p>
+          <strong>Human review still required:</strong> Give the same classmate
+          an uncoached attempt to explain the offer, select size M and quantity
+          two, place a fictional order, reload, and find the identical saved
+          reference and $56.00 total. Note actual hesitations. Have that same
+          classmate repeat the task using the revised history links and record
+          what changed. Neither a peer slowdown nor a successful peer retry
+          is claimed until observed and documented. If the reviewer is not
+          available, record the request in issue #17 and contact Professor
+          Williams.
+        </p>
+        <p class="bd-support">
+          <strong>Presentation route:</strong> Open Build A, select DREAM and
+          gold matte, choose M and quantity two, add the shirt, verify $56,
+          save a fake order, use View saved order, reload, then use the Order
+          history link and compare the same reference and total. Show Build B
+          afterward to explain why Build A is the preferred presentation.
+        </p>
+        <p class="bd-support">
+          <a href="https://github.com/cocv22/is117-brand-studio">Source repository</a>
+          · <a href="https://github.com/cocv22/is117-brand-studio/issues/11">Previous peer review</a>
+          · <a href="https://github.com/cocv22/is117-brand-studio/issues/17">Improve feedback and retry</a>.
         </p>
       </section>
     </main>
