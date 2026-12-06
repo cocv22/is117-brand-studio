@@ -252,14 +252,17 @@ for (const version of ["a", "b"]) {
 
 // IMPROVE-001 (#17): submission links to the dedicated Improve anchor and evidence.
 // prettier-ignore
-test("Improve record links the live versions, source, issues, and pending human retry honestly", async ({page}) => {
+test("Improve record links the live versions, source, issues, and reported peer retry honestly", async ({page}) => {
   await page.goto("/build-ab.html#improve");
   await expect(page.locator("#improve-title")).toHaveText("Make saved orders easy to find.");
   await expect(page.locator('#improve a[href="build-a.html"]')).toHaveCount(1);
   await expect(page.locator('#improve a[href="build-b.html"]')).toHaveCount(1);
   await expect(page.locator('#improve a[href*="/issues/11"]')).toHaveCount(2);
-  await expect(page.locator('#improve a[href*="/issues/17"]')).toHaveCount(3);
-  await expect(page.locator("#improve")).toContainText("Human review still required");
+  await expect(page.locator('#improve a[href$="/issues/17"]')).toHaveCount(3);
+  await expect(page.locator('#improve a[href$="#issuecomment-7463081886"]')).toHaveCount(1);
+  await expect(page.locator('#improve a[href$="#issuecomment-7463102471"]')).toHaveCount(1);
+  await expect(page.locator("#improve")).toContainText("Independent shopping test — passed (student-reported)");
+  await expect(page.locator("#improve")).toContainText("Specific hesitation, timing, and comparative improvement were not reported.");
 });
 
 // Image 1 NSN serif monogram replaces the previously proposed FLY kanji favicon.
