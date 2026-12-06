@@ -91,7 +91,7 @@
   root.innerHTML = [
     '<a href="#main" class="bd-skip">Skip to main content</a>',
     '<div class="bd-note">IS117 BUILD A/B · CLASSROOM DEMONSTRATION · NO REAL PURCHASES</div>',
-    '<header class="bd-header bd-wrap"><a class="bd-logo" href="build-ab.html">NEVER SAY NEVER</a>',
+    '<header class="bd-header bd-wrap"><a class="bd-logo" href="build-ab.html"><img class="bd-logo-mark" src="favicon.svg?v=nsn-serif-image1-20261205" alt="" aria-hidden="true" width="42" height="42" />NEVER SAY NEVER</a>',
     '<nav class="bd-nav" aria-label="Build versions">',
     '<a href="build-a.html"' + (mode === "a" ? ' aria-current="page"' : "") + '>Build A</a>',
     '<a href="build-b.html"' + (mode === "b" ? ' aria-current="page"' : "") + '>Build B</a>',

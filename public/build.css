@@ -113,10 +113,22 @@ p {
 }
 
 .bd-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-size: 0.96rem;
   font-weight: 850;
   letter-spacing: -0.045em;
   text-decoration: none;
+}
+
+.bd-logo-mark {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 5px;
+  object-fit: contain;
 }
 
 .bd-nav {

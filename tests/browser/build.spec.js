@@ -241,20 +241,25 @@ test("Improve record links the live versions, source, issues, and pending human 
   await expect(page.locator("#improve")).toContainText("Human review still required");
 });
 
-// The same small-format FLY kanji badge is the browser-tab icon on every branded page.
+// Image 1 NSN serif monogram replaces the previously proposed FLY kanji favicon.
 // prettier-ignore
-test("FLY kanji favicon is served and linked on all storefront pages", async ({page, request}) => {
-  const favicon = await request.get("/favicon.svg?v=fly-20261205");
+test("Selected NSN monogram favicon and brand mark are used consistently", async ({page, request}) => {
+  const favicon = await request.get("/favicon.svg?v=nsn-serif-image1-20261205");
   expect(favicon.ok()).toBe(true);
   expect(favicon.headers()["content-type"]).toContain("image/svg+xml");
   const svg = await favicon.text();
-  expect(svg).toContain("Never Say Never — FLY kanji");
-  expect(svg).toContain('fill="#181619"');
-  expect(svg).toContain('fill="#fffdf6"');
+  expect(svg).toContain("Never Say Never NSN monogram");
+  expect(svg).toContain('fill="#c4001b"');
+  expect(svg).toContain('fill="#fff"');
   for (const path of ["index.html", "build-a.html", "build-b.html", "build-ab.html", "research.html", "studio.html", "styleguide.html", "explorations/index.html"]) {
     await page.goto("/" + path);
-    const expected = path.startsWith("explorations/") ? "../favicon.svg?v=fly-20261205" : "favicon.svg?v=fly-20261205";
+    const expected = path.startsWith("explorations/") ? "../favicon.svg?v=nsn-serif-image1-20261205" : "favicon.svg?v=nsn-serif-image1-20261205";
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", expected);
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute("type", "image/svg+xml");
+    if (path !== "explorations/index.html") {
+      const mark = page.locator(".bd-logo-mark, .brand-mark");
+      await expect(mark).toHaveCount(1);
+      await expect(mark).toHaveAttribute("src", expected);
+    }
   }
 });
