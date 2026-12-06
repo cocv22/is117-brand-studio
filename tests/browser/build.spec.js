@@ -241,7 +241,6 @@ test("Improve record links the live versions, source, issues, and pending human 
   await expect(page.locator("#improve")).toContainText("Human review still required");
 });
 
-
 // The same small-format FLY kanji badge is the browser-tab icon on every branded page.
 // prettier-ignore
 test("FLY kanji favicon is served and linked on all storefront pages", async ({page, request}) => {
