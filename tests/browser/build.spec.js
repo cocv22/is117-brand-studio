@@ -21,7 +21,6 @@ test("Mobile shirt imprint uses safe compositing with a legible chest emblem", a
   await expect(front.locator(".bd-imprint-word")).toBeVisible();
 });
 
-
 // prettier-ignore
 for (const version of ["a", "b"]) {
   test("Build " + version + ": instant photographic preview, color, and invalid size", async ({
